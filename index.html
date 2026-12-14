@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chez Samry's · Pizza & burger maison à Louvres</title>
+<meta name="description" content="Chez Samry's, pizzas et burgers maison à Louvres. Viande certifiée halal. Sur place, à emporter et en livraison. 01 34 72 84 96.">
+<link rel="preload" href="fonts/oswald-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/kaushan-script-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Oswald";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/oswald-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Oswald";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/oswald-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Kaushan Script";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/kaushan-script-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(fonts/barlow-latin-600-normal.woff2) format("woff2")}
+</style>
+<style>
+/* Unslop (méthode de Damir Sokolovsky, @heydamir, CC BY 4.0)
+   PRODUIT   : la carte en ligne de Chez Samry's, snack-pizzeria de quartier à Louvres, pour choisir et appeler.
+   CARACTÈRE : généreux, direct, chaleureux le soir.
+   MONDE     : la salle du four, l'ardoise noire du comptoir.
+   MOMENTS   : la table tournante avec les plats en 3D, et l'ardoise de la carte (seul endroit où l'or apparaît).
+   SIGNATURE : les pointillés de menu entre le nom et le prix, partout où il y a un prix. */
+:root{color-scheme:dark;--h:36;--bg:hsl(var(--h) 7% 8%);--deep:#12110f;--card:#1c1a18;--raised:#262421;--ink:#efe9de;--soft:#aaa398;--muted:#8a847a;--line:rgba(239,233,222,.08);--line2:rgba(239,233,222,.14);--accent:#d22f27;--accent-h:#bb2820;--gold:#e0aa58;--ease:cubic-bezier(.22,1,.36,1);--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;transition:background-color .5s var(--ease);-webkit-tap-highlight-color:transparent}
+h1,h2,.disp{font-family:Oswald,sans-serif;font-weight:500;line-height:1.04;text-transform:uppercase;text-wrap:balance;margin:0}
+/* logo de l'enseigne, conservé : « CHEZ » rouge entre deux filets, « Samry's » au pinceau, trait rouge dessous */
+.logo{display:inline-grid;justify-items:center;line-height:1;transform:rotate(-5deg);color:#fff;text-decoration:none}
+.logo .chez{display:flex;align-items:center;gap:.3em;font:600 .3em/1 Oswald,sans-serif;letter-spacing:.12em;color:var(--accent);margin-bottom:-.06em;transform:translateX(-.5em)}
+.logo .chez::before,.logo .chez::after{content:"";width:1.1em;height:.14em;background:currentColor;border-radius:2px}
+.logo .sam{font-family:"Kaushan Script",cursive;font-size:1em}
+.logo svg{width:2.4em;height:.28em;margin-top:-.04em;margin-left:-.6em;color:var(--accent);overflow:visible}
+.lead{display:flex;align-items:baseline;gap:8px}
+.lead i{flex:1;min-width:12px;border-bottom:1.5px dotted var(--line2);transform:translateY(-4px)}
+.ico{width:18px;height:18px;flex:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{height:100svh;min-height:560px;display:grid;grid-template-rows:auto auto auto auto minmax(0,1fr);padding-top:var(--safe-t)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px max(5vw,20px) 4px}
+.top .logo{font-size:28px;padding:4px 0 0 4px}
+.acts{display:flex;align-items:center;gap:8px}
+.acts a{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .16s var(--ease)}
+.acts a:hover{background:var(--raised)}
+.acts .tel{background:var(--accent);box-shadow:none;color:#fff;padding:0 12px}.acts .tel:hover{background:var(--accent-h)}
+.acts .tel span{display:none}
+@media (min-width:700px){.acts .tel{padding:0 16px}.acts .tel span{display:inline}}
+.cats{position:relative;display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;padding:8px max(5vw,20px) 0;
+  -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;border:0;background:none;cursor:pointer;font-weight:500;font-size:16px;color:var(--muted);min-height:44px;padding:0 0 4px;white-space:nowrap;transition:color .16s var(--ease)}
+.cats button:hover,.cats button[aria-selected=true]{color:var(--ink)}
+.cats .bar{position:absolute;left:0;bottom:0;height:2px;width:8px;background:var(--accent);transition:transform .4s var(--ease),width .4s var(--ease);pointer-events:none}
+.rule{height:1px;margin:0 max(5vw,20px);background:var(--line)}
+.subs{display:flex;padding:12px max(5vw,20px) 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
+.subs::-webkit-scrollbar{display:none}
+.seg{position:relative;display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--deep);box-shadow:inset 0 0 0 1px var(--line)}
+.seg .pill{position:absolute;top:4px;bottom:4px;left:0;border-radius:8px;background:var(--raised);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);transition:transform .4s var(--ease),width .4s var(--ease)}
+.seg button{position:relative;flex:none;border:0;background:transparent;border-radius:8px;min-height:32px;padding:0 12px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;white-space:nowrap;transition:color .16s var(--ease)}
+.seg button:hover,.seg button[aria-pressed=true]{color:var(--ink)}
+.subs:empty{padding:0}
+/* une seule entrée : quand le four laisse place à la carte, le contenu monte de 8px en cascade courte */
+.rv{opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .4s var(--ease);transition-delay:calc(var(--d,0) * 50ms)}
+.app.in .rv{opacity:1;transform:none}
+.app.off .rv{transition-delay:0s}
+</style>
+<style>
+#scroller{position:relative;height:calc(100svh * 6.2)}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+#seq{position:absolute;inset:0;width:100%;height:100%;z-index:40;display:block}
+.intro{position:absolute;inset:0;z-index:41;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:calc(24px + var(--safe-t)) max(5vw,20px) calc(24px + var(--safe-b));color:#fff}
+.intro .logo{font-size:clamp(56px,15vw,96px);filter:drop-shadow(0 4px 24px rgba(0,0,0,.5));margin:16px 0 0 4px}
+.ihead{display:grid;justify-items:start;gap:16px}
+.ihead p{margin:0;font-size:18px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.intro .tagline{font-size:clamp(18px,4.4vw,20px);line-height:1.45;max-width:24ch;margin:0 0 20px;color:rgba(255,255,255,.88);text-shadow:0 2px 16px rgba(0,0,0,.7)}
+.intro .ihead,.intro .bottom{animation:rise .5s var(--ease) both}.intro .bottom{animation-delay:.1s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.intro .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.intro .hint2{font-size:14px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.skip{pointer-events:auto;border:0;border-radius:10px;min-height:48px;padding:0 20px;background:var(--ink);color:#1a1714;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.skip:hover{background:#fff}.skip:active{transform:scale(.97)}
+.load{position:absolute;left:0;bottom:0;height:2px;background:var(--ink);z-index:42;transition:width .2s,opacity .5s}
+.app.off{pointer-events:none}
+</style>
+<div id="scroller"><div class="sticky" id="sticky">
+<canvas id="seq" aria-label="Une pizza sort du four et rejoint la table de la carte"></canvas>
+<div class="intro" id="intro">
+  <div class="ihead"><div class="logo" role="img" aria-label="Chez Samry's"><span class="chez">Chez</span><span class="sam">Samry's</span><svg viewBox="0 0 142 10" aria-hidden="true"><path d="M3 8C45 1 95 0 139 4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></div><p>Pizza et burger maison à Louvres</p></div>
+  <div class="bottom"><p class="tagline">Des produits frais, une cuisine maison, une seule passion&nbsp;: le goût</p>
+  <div class="row"><div class="hint2" id="hint2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>Faites défiler</div><button class="skip" id="skip">Voir la carte</button></div></div>
+</div>
+<div class="load" id="load" style="width:0"></div>
+<div class="app off" id="app">
+  <header class="top">
+    <a class="logo rv" href="#" aria-label="Chez Samry's, retour en haut" id="toTop"><span class="chez">Chez</span><span class="sam">Samry's</span><svg viewBox="0 0 142 10" aria-hidden="true"><path d="M3 8C45 1 95 0 139 4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></a>
+    <div class="acts rv" style="--d:1"><a href="#infos" id="toInfos">Infos</a><a class="tel" href="tel:+33134728496" aria-label="Appeler le 01 34 72 84 96"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>01 34 72 84 96</span></a></div>
+  </header>
+  <nav class="cats rv" style="--d:2" id="cats" role="tablist" aria-label="Catégories"></nav>
+  <div class="rule rv" style="--d:2"></div>
+  <div class="subs rv" style="--d:3" id="subs" aria-label="Sous-catégories"></div>
+
+<style>
+.main{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}
+.info{padding:16px max(5vw,20px) 0;min-height:180px}
+.eyebrow{font-size:14px;color:var(--muted)}
+.info h1{font-size:clamp(36px,10.4vw,60px);margin-top:4px}
+.info p{margin:8px 0 0;color:var(--soft);font-size:15px;max-width:36ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.price{margin-top:12px}
+.price .big{font-size:24px;font-weight:500}
+.sizes{display:flex}
+.sizes div{flex:none;padding:0 16px;border-left:1px solid var(--line2)}
+.sizes div:first-child{padding-left:0;border-left:0}
+.sizes span{display:block;font-size:13px;color:var(--muted)}
+.sizes b{display:block;font-size:20px;font-weight:500;white-space:nowrap}
+.offer{display:none;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--soft)}
+.offer::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.offer.on{display:flex}
+/* changement de plat : le texte part du côté où tourne la table et revient */
+.fade>*{transition:opacity .3s var(--ease),transform .3s var(--ease);transition-delay:calc(var(--i,0) * 40ms)}
+.fade.out>*{opacity:0;transform:translateY(8px);transition-duration:.12s;transition-delay:0s}
+.fade.left.out>*{transform:translateX(-12px)}.fade.right.out>*{transform:translateX(12px)}
+.stage{position:relative;overflow:hidden;min-height:300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage.drag{cursor:grabbing}
+.disc{position:absolute;border-radius:50%;will-change:transform;
+  background:
+   radial-gradient(circle at 50% 50%,transparent 0 63%,rgba(60,35,20,.10) 70%,transparent 71%),
+   radial-gradient(circle at 50% 50%,rgba(255,255,255,.35),transparent 60%),
+   repeating-linear-gradient(0deg,rgba(80,60,40,.07) 0 1px,transparent 1px 3px),
+   repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 4px),
+   #ebe2d2;
+  box-shadow:0 0 0 clamp(8px,1.6vw,12px) #8a5631,0 0 0 calc(clamp(8px,1.6vw,12px) + 2px) #6b3f21,0 32px 64px -12px rgba(0,0,0,.5),inset 0 0 40px rgba(90,60,30,.18)}
+.disc::after{content:"";position:absolute;inset:7%;border-radius:50%;border:1px dashed rgba(120,90,60,.25)}
+.dish{position:absolute;left:0;top:0;will-change:transform;transition:filter .3s var(--ease);cursor:pointer}
+.dish img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.dish:not(.on){filter:saturate(.85) brightness(.97)}
+.nav{position:absolute;bottom:calc(16px + var(--safe-b));left:0;right:0;display:flex;justify-content:center;gap:12px;pointer-events:none}
+.nav button{pointer-events:auto;width:48px;height:48px;border-radius:50%;border:0;background:var(--raised);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1);cursor:pointer;display:grid;place-items:center;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.nav button:hover{background:#302d29}.nav button:active{transform:scale(.97)}
+.nav .open{width:auto;padding:0 24px;border-radius:10px;font-weight:600;font-size:16px;background:var(--ink);color:#1a1714;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.nav .open:hover{background:#fff}
+.hint{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);transition:opacity .5s var(--ease);white-space:nowrap}
+@media (min-width:900px){
+  .main{display:block;position:relative}
+  .stage{position:absolute;inset:0;min-height:0}
+  .info{position:relative;z-index:30;width:min(38%,460px);padding:12vh 0 0 max(5vw,24px);min-height:0;pointer-events:none}
+  .info h1{font-size:clamp(48px,4.8vw,72px);letter-spacing:-.01em}
+  .hint{left:64%}
+  .nav{left:28%}
+}
+</style>
+  <main class="main">
+    <section class="info rv" style="--d:4" aria-live="polite">
+      <div class="fade" id="infoBox">
+        <div class="eyebrow" style="--i:0"><span id="dEye"></span></div>
+        <h1 id="dName" style="--i:1">&nbsp;</h1>
+        <p id="dDesc" style="--i:2"></p>
+        <div class="price" id="dPrice" style="--i:3"></div>
+        <div class="offer" id="offer" style="--i:4">1 pizza achetée = 1 offerte, sur les Senior, Méga et Extra</div>
+      </div>
+    </section>
+    <section class="stage" id="stage" aria-roledescription="carrousel" aria-label="Table tournante des plats">
+      <div class="disc" id="disc"></div>
+      <div id="dishes"></div>
+      <div class="hint" id="hint">Faites tourner la table</div>
+      <div class="nav">
+        <button id="prev" aria-label="Plat précédent"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button class="open" id="openBtn">Ouvrir la carte</button>
+        <button id="next" aria-label="Plat suivant"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </section>
+  </main>
+</div>
+</div></div>
+<style>
+/* ---- infos : sous la table, même palette, aucune animation au défilement */
+.infos{position:relative;background:var(--deep);border-top:1px solid var(--line);padding:clamp(64px,10vw,96px) max(5vw,20px) calc(48px + var(--safe-b))}
+.iw{max-width:1120px;margin:0 auto;display:grid;gap:clamp(48px,8vw,80px)}
+.ih p{margin:0;color:var(--muted);font-size:15px}
+.ih h2{font-size:clamp(36px,8vw,64px);margin-top:8px;letter-spacing:-.01em}
+.sec{display:grid;gap:16px;align-content:start}
+.sec>h3{display:flex;align-items:center;gap:16px;margin:0;font:500 clamp(22px,4vw,28px)/1.1 Oswald,sans-serif;text-transform:uppercase}
+.sec>h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.promos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pc{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px;border-radius:16px;padding:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.pc b{display:block;font:500 clamp(24px,5.4vw,30px)/1.1 Oswald,sans-serif;text-transform:uppercase}
+.pc span{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.pc img{width:clamp(96px,26vw,128px);margin:-12px -8px -12px 0;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.note{margin:0;color:var(--muted);font-size:14px}
+.sup{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));background:var(--line);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.sup>div{background:var(--deep);padding:20px}
+.sup h4{margin:0 0 4px;font-size:16px;font-weight:600}
+.sup h4 b{font-weight:500;white-space:nowrap}
+.sup p{margin:0;color:var(--soft);font-size:14px}
+.two{display:grid;gap:48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.shake{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center}
+.shake img{width:96px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45))}
+.shake .lead{font-size:16px;font-weight:600}.shake .lead b{font-weight:500}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{font-size:15px}
+.list li b{font-weight:500;white-space:nowrap}
+.prac{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.box{border-radius:16px;padding:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:12px;align-content:start}
+.box h4{margin:0;font-size:14px;font-weight:500;color:var(--muted)}
+.box p{margin:0;font-size:16px}
+.box a.lk{justify-self:start;display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500;font-size:15px;text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px;transition:border-color .16s var(--ease)}
+.box a.lk:hover{border-color:var(--ink)}
+.call{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:20px;transition:background-color .16s var(--ease),transform .16s var(--ease)}
+.call:hover{background:var(--accent-h)}.call:active{transform:scale(.98)}
+.halal{display:flex;align-items:center;gap:8px;color:var(--soft);font-size:14px}
+.foot{display:grid;justify-items:center;gap:12px;text-align:center;padding-top:32px;border-top:1px solid var(--line)}
+.foot .logo{font-size:60px}
+.foot p{margin:8px 0 0;color:var(--soft);font-size:16px}
+.foot small{color:var(--muted);font-size:13px}
+</style>
+<section class="infos" id="infos" aria-label="Offres et infos pratiques">
+ <div class="iw">
+  <header class="ih"><p>Chez Samry's, 57 avenue du Général Leclerc à Louvres</p><h2>Offres et infos pratiques</h2></header>
+
+  <div class="sec">
+   <h3>Offres pizzas</h3>
+   <div class="promos">
+    <div class="pc"><div><b>1 pizza achetée = 1 offerte</b><span>Sur place et à emporter</span></div><img src="img/margherita.webp" alt="" loading="lazy"></div>
+    <div class="pc"><div><b>2 pizzas achetées = 1 offerte</b><span>En livraison</span></div><img src="img/reine.webp" alt="" loading="lazy"></div>
+   </div>
+   <p class="note">Valable uniquement sur les pizzas Senior, Méga et Extra</p>
+  </div>
+
+  <div class="sec">
+   <h3>Suppléments</h3>
+   <div class="sup">
+    <div><h4 class="lead"><span>Condiments</span><i></i><b>+1,50 €</b></h4><p>Lardons de veau, chorizo, galette de pommes de terre maison</p></div>
+    <div><h4 class="lead"><span>Viandes</span><i></i><b>+2,50 €</b></h4><p>Steak, escalope, bacon à l'américaine</p></div>
+    <div><h4 class="lead"><span>Légumes</span><i></i><b>+1,00 €</b></h4><p>Pickles, jalapeños, poivrons marinés, oignons frits, oignons crispy, champignons sautés</p></div>
+    <div><h4 class="lead"><span>Fromages</span><i></i><b>+1,50 €</b></h4><p>Raclette, cheddar, reblochon, emmental, mozzarella</p></div>
+    <div><h4 class="lead"><span>Frites cheddar</span><i></i><b>+1,50 €</b></h4><p>En supplément d'un menu</p></div>
+    <div><h4 class="lead"><span>Frites cheddar bacon</span><i></i><b>+2,50 €</b></h4><p>En supplément d'un menu</p></div>
+   </div>
+  </div>
+
+  <div class="two">
+   <div class="sec">
+    <h3>Milkshakes</h3>
+    <div class="shake"><img src="img/milkshake.webp" alt="" loading="lazy">
+     <div><div class="lead"><span>Fraise ou vanille</span><i></i><b>5,50 €</b></div><p class="note" style="margin-top:8px">Toppings&nbsp;: Oreo, Speculoos, M&amp;M's, Kinder Bueno, Nutella, chantilly, +0,80 € chacun</p></div></div>
+   </div>
+   <div class="sec">
+    <h3>Desserts et cafés</h3>
+    <ul class="list">
+     <li class="lead"><span>Tarte aux pommes</span><i></i><b>2,50 €</b></li><li class="lead"><span>Tarte normande</span><i></i><b>2,50 €</b></li><li class="lead"><span>Brownie</span><i></i><b>2,50 €</b></li><li class="lead"><span>Tiramisu maison</span><i></i><b>3,50 €</b></li><li class="lead"><span>Expresso</span><i></i><b>1,50 €</b></li><li class="lead"><span>Chocolat chaud</span><i></i><b>2,00 €</b></li><li class="lead"><span>Café crème</span><i></i><b>2,00 €</b></li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="sec">
+   <h3>Infos pratiques</h3>
+   <div class="prac">
+    <div class="box"><h4>Adresse</h4><p>57 avenue du Général Leclerc<br>95380 Louvres</p><a class="lk" href="https://www.google.com/maps/search/?api=1&amp;query=57+avenue+du+G%C3%A9n%C3%A9ral+Leclerc+95380+Louvres" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Itinéraire</a></div>
+    <div class="box"><h4>Horaires</h4>
+     <ul class="list"><li class="lead"><span>Lundi au jeudi</span><i></i><b>11h00 – 22h30</b></li><li class="lead"><span>Vendredi et samedi</span><i></i><b>11h00 – 23h00</b></li><li class="lead"><span>Dimanche midi</span><i></i><b>11h00 – 14h00</b></li><li class="lead"><span>Dimanche soir</span><i></i><b>18h00 – 23h00</b></li></ul></div>
+    <div class="box"><h4>Commander</h4>
+     <a class="call" href="tel:+33134728496"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>01 34 72 84 96</a>
+     <span class="halal"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/></svg>Viande certifiée halal</span></div>
+   </div>
+  </div>
+
+  <footer class="foot">
+   <div class="logo" role="img" aria-label="Chez Samry's"><span class="chez">Chez</span><span class="sam">Samry's</span><svg viewBox="0 0 142 10" aria-hidden="true"><path d="M3 8C45 1 95 0 139 4" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/></svg></div>
+   <p>Des pizzas généreuses et savoureuses</p>
+   <small>Sur place, à emporter et en livraison. Prix relevés sur la carte du restaurant</small>
+  </footer>
+ </div>
+</section>
+
+<style>
+/* La fiche plat : l'ardoise noire de la carte imprimée. C'est le seul endroit où l'or apparaît. */
+.sheet{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;pointer-events:none}
+.sheet .veil{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s var(--ease)}
+.menu{position:relative;width:min(100%,600px);max-height:90svh;display:flex;flex-direction:column;color:var(--ink);background:#141210;
+  border-radius:20px 20px 0 0;padding:20px 0 calc(16px + var(--safe-b));box-shadow:0 -12px 48px rgba(0,0,0,.5);
+  transform:translateY(105%);transition:transform .45s var(--ease)}
+.menu::before{content:"";position:absolute;inset:8px 8px calc(8px + var(--safe-b));border:1.5px solid rgba(224,170,88,.65);border-radius:12px 12px 4px 4px;pointer-events:none}
+.menu::after{content:"";position:absolute;inset:12px 12px calc(12px + var(--safe-b));border:1px solid rgba(224,170,88,.28);border-radius:8px 8px 4px 4px;pointer-events:none}
+.sheet.open{pointer-events:auto}.sheet.open .veil{opacity:1}.sheet.open .menu{transform:none}
+.mhead{padding:8px 28px 0;display:grid;grid-template-columns:1fr auto;align-items:start;gap:8px}
+.mhead small{display:block;font-size:14px;color:var(--muted)}
+.mhead h2{font-size:clamp(32px,8.4vw,44px);color:var(--gold)}
+.mhead p{grid-column:1/-1;margin:4px 0 0;color:var(--muted);font-size:14px}
+.mx{width:44px;height:44px;border-radius:50%;border:0;background:var(--raised);box-shadow:inset 0 1px 0 rgba(255,255,255,.1);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:background-color .16s var(--ease)}.mx:hover{background:#302d29}
+.track{display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:16px 11vw 8px;scrollbar-width:none;overscroll-behavior-x:contain;flex:1;min-height:0}
+.track::-webkit-scrollbar{display:none}
+.mc{flex:0 0 78%;max-width:440px;scroll-snap-align:center;position:relative;padding:12px 20px 16px;border-radius:12px;transition:transform .3s var(--ease),opacity .3s var(--ease);opacity:.5;transform:scale(.96);display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
+.mc::before{content:"";position:absolute;inset:0;border:1px solid var(--line2);border-radius:12px;pointer-events:none;transition:border-color .3s var(--ease)}
+.mc.on{opacity:1;transform:none}.mc.on::before{border-color:rgba(224,170,88,.6)}
+.mc img{width:min(62%,232px);aspect-ratio:1;display:block;margin:-4px auto 4px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.5))}
+.ln{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ln h3{font:500 clamp(22px,5.6vw,26px)/1.1 Oswald,sans-serif;text-transform:uppercase;margin:0}
+.ln i{flex:1;border-bottom:1.5px dotted rgba(224,170,88,.4);transform:translateY(-5px);min-width:16px}
+.ln b{font-size:20px;font-weight:500;color:var(--gold);white-space:nowrap}
+.ing{margin:8px 0 12px;font-size:15px;line-height:1.5;color:var(--soft)}
+.sz{list-style:none;margin:4px 0 0;padding:8px 0 0;border-top:1px solid var(--line);display:grid;gap:4px}
+.sz li{display:flex;align-items:baseline;gap:8px;font-size:15px;color:var(--soft)}
+.sz li i{flex:1;border-bottom:1.5px dotted var(--line2);transform:translateY(-4px)}
+.sz li b{font-weight:500;white-space:nowrap;color:var(--ink)}
+.tag{display:inline-block;font-size:13px;color:var(--gold);margin-bottom:4px}
+.pager{display:flex;justify-content:center;gap:8px;padding:8px 0 4px}
+.pager span{width:6px;height:6px;border-radius:50%;background:var(--line2);transition:background-color .16s var(--ease)}
+.pager span.on{background:var(--gold)}
+.mfoot{margin:8px 28px 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px;justify-items:center;text-align:center}
+.stamp{width:100%;min-height:48px;border:0;background:var(--ink);color:#1a1714;font-weight:600;font-size:16px;cursor:pointer;border-radius:10px;transition:background-color .16s var(--ease),transform .16s var(--ease)}.stamp:hover{background:#fff}.stamp:active{transform:scale(.98)}
+.mfoot small{font-size:13px;color:var(--muted)}
+@media (min-width:900px){
+  .sheet{justify-items:end;align-items:stretch}
+  .sheet .veil{background:linear-gradient(90deg,rgba(0,0,0,0) 0,rgba(0,0,0,.45) 60%)}
+  .menu{width:min(50vw,640px);max-height:none;height:100%;border-radius:20px 0 0 20px;transform:translateX(105%);padding-top:28px}
+  .menu::before{inset:8px;border-radius:12px 4px 4px 12px}.menu::after{inset:12px;border-radius:8px 4px 4px 8px}
+  .track{padding:20px 13% 8px}.mc{flex-basis:74%}
+  .mc img{width:min(78%,320px)}
+  .mc{max-height:100%}
+  html.carte-ouverte .app.in .info{opacity:0;transform:translateX(-12px)}
+  .info{transition:opacity .3s var(--ease),transform .3s var(--ease)}
+}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></svg>
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="veil" id="veil"></div>
+  <section class="menu" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1" id="card">
+    <header class="mhead">
+      <div><small id="mCat">Chez Samry's</small><h2 id="mTitle">La carte</h2></div>
+      <button class="mx" id="close" aria-label="Fermer la carte"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <p>Faites glisser pour changer de plat</p>
+    </header>
+    <div class="track" id="track" aria-roledescription="carrousel"></div>
+    <div class="pager" id="pager" aria-hidden="true"></div>
+    <footer class="mfoot">
+      <button class="stamp" id="back">Retour à la table</button>
+      <small>Viande certifiée halal. Prix relevés sur la carte du restaurant</small>
+    </footer>
+  </section>
+</div>
+
+<script src="carte.js"></script>
+<script>
+{
+const C = window.CARTE, $ = s => document.querySelector(s);
+const euro = v => v.toFixed(2).replace('.', ',') + ' €';   // un seul format : 21,00 € comme 8,50 €
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sheetOpen = false, shown = -1, cat = C.cats[0].id, sub = null, list = [], p = 0, target = 0, vel = 0, anim = 0, G = {};
+const stage = $('#stage'), disc = $('#disc'), wrap = $('#dishes');
+const ROT = new Set(C.plats.filter(d => d.cat === 'pizzas').map(d => d.id));   // vues de dessus : on les fait tourner avec le plateau
+
+function renderCats(){
+  const cats = $('#cats');
+  if (!cats.querySelector('button')) cats.innerHTML = C.cats.map(c => `<button role="tab" data-c="${c.id}">${esc(c.label)}</button>`).join('') + '<span class="bar"></span>';
+  cats.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.c === cat));
+  const subs = C.cats.find(c => c.id === cat).sous, se = $('#subs');
+  if (se.dataset.c !== cat) { se.dataset.c = cat; se.innerHTML = subs.length > 1 ? `<div class="seg"><span class="pill"></span>${subs.map(s => `<button data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>` : ''; moveBars.fresh = true }
+  se.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === sub));
+  requestAnimationFrame(moveBars);
+}
+// indicateurs glissants (soulignement doré des catégories, pastille des sous-catégories)
+function moveBars(){
+  const put = (el, b, instant) => { if (!el || !b) return; if (instant) el.style.transition = 'none';
+    el.style.width = b.offsetWidth + 'px'; el.style.transform = `translateX(${b.offsetLeft}px)`;
+    if (instant) { el.offsetWidth; el.style.transition = '' } };
+  put($('#cats .bar'), $('#cats [aria-selected=true]'), !moveBars.done);
+  put($('#subs .pill'), $('#subs [aria-pressed=true]'), moveBars.fresh);
+  moveBars.done = true; moveBars.fresh = false;
+}
+addEventListener('resize', () => { moveBars.done = false; moveBars.fresh = true; moveBars() });
+document.fonts && document.fonts.ready.then(() => { moveBars.done = false; moveBars.fresh = true; moveBars() });
+function setCat(c, s){
+  cat = c; const subs = C.cats.find(x => x.id === c).sous; sub = s || subs[0];
+  list = C.plats.filter(d => d.cat === cat && d.sous === sub);
+  renderCats(); shown = -1; build(); p = -1.4; target = 0; kick();
+}
+function build(){
+  wrap.innerHTML = list.map((d, i) => `<div class="dish" data-i="${i}" role="button" tabindex="-1" aria-label="${esc(d.nom)}"><img alt="" decoding="async" data-src="img/${d.id}.webp"></div>`).join('');
+  layout();
+}
+function layout(){
+  const W = stage.clientWidth, H = stage.clientHeight, wide = W >= 880;
+  const R = wide ? Math.min(H * .86, W * .38) : Math.max(W * .9, 330);       // rayon du plateau
+  const r = R * .74, S = Math.min(R * .62, wide ? 380 : W * .62);             // rayon des plats, taille d'un plat
+  const cy = H * (wide ? .44 : .30) + r;
+  const cxBase = wide ? (sheetOpen ? W * .27 : W * .64) : W / 2;
+  G = {W, H, R, r, S, cx: cxBase, cxT: cxBase, cy, step: 2 * Math.asin(Math.min(.95, S * 1.02 / (2 * r)))};
+  Object.assign(disc.style, {width: 2 * R + 'px', height: 2 * R + 'px', top: cy - R + 'px'});
+  for (const el of wrap.children) { el.style.width = el.style.height = S + 'px' }
+  draw();
+}
+function draw(){
+  const {cx, cy, r, S, step, R} = G;
+  disc.style.left = cx - R + 'px';
+  disc.style.transform = `rotate(${(-p * step) * 180 / Math.PI}deg)`;
+  for (const el of wrap.children) {
+    const i = +el.dataset.i, k = i - p, th = k * step, ak = Math.abs(k);
+    if (ak > 3.2) { el.style.visibility = 'hidden'; continue }
+    el.style.visibility = 'visible';
+    const img = el.firstChild; if (!img.src) img.src = img.dataset.src;
+    const x = cx + r * Math.sin(th) - S / 2, y = cy - r * Math.cos(th) - S / 2;
+    const sc = 1 - Math.min(ak, 1) * .16, rot = ROT.has(list[i].id) ? th * 180 / Math.PI : 0;
+    el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sc})`;
+    el.style.zIndex = 10 - Math.round(ak * 2);
+    el.classList.toggle('on', ak < .5);
+  }
+  const i = Math.max(0, Math.min(list.length - 1, Math.round(p)));
+  if (i !== shown) show(i);
+}
+function show(i){
+  const dir = shown < 0 ? '' : (i > shown ? 'left' : 'right');
+  shown = i; const d = list[i], box = $('#infoBox');
+  document.documentElement.style.setProperty('--h', d.teinte);
+  $('#offer').classList.toggle('on', cat === 'pizzas');
+  box.classList.remove('left', 'right'); if (dir) box.classList.add(dir);
+  box.classList.add('out');
+  clearTimeout(show.t); show.t = setTimeout(() => {
+    $('#dName').textContent = d.nom; $('#dDesc').textContent = d.desc || ' ';
+    const pr = Object.entries(d.prix).filter(([, v]) => v != null);
+
+    $('#dEye').textContent = `${d.sous} · ${i + 1} / ${list.length}`;
+    $('#dPrice').innerHTML = pr.length > 1
+      ? `<div class="sizes">${pr.map(([k, v]) => `<div><span>${esc(k)}</span><b>${euro(v)}</b></div>`).join('')}</div>`
+      : `<span class="big">${euro(pr[0][1])}</span>`;
+    box.classList.remove('out');
+  }, 160);
+  for (const k of [i - 1, i + 1, i + 2]) { const el = wrap.children[k]; if (el) { const im = el.firstChild; if (!im.src) im.src = im.dataset.src } }
+}
+function kick(){ if (!anim) anim = requestAnimationFrame(tick) }
+function tick(){
+  anim = 0;
+  const f = target - p; vel = vel * .72 + f * .16; p += vel;
+  const dc = (G.cxT ?? G.cx) - G.cx; G.cx += dc * .14;
+  if (Math.abs(f) < .001 && Math.abs(vel) < .001 && Math.abs(dc) < .5) { p = target; vel = 0; G.cx = G.cxT ?? G.cx; draw(); return }
+  draw(); kick();
+}
+function go(n){ target = Math.max(0, Math.min(list.length - 1, Math.round(target) + n)); kick(); hideHint() }
+function hideHint(){ $('#hint').style.opacity = 0 }
+
+// ---- glisser
+let drag = null;
+stage.addEventListener('pointerdown', e => {
+  if (e.target.closest('.nav')) return;
+  drag = {x: e.clientX, y: e.clientY, p0: p, t: performance.now(), lx: e.clientX, v: 0, moved: false, id: e.pointerId};
+});
+stage.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (!drag.moved && Math.abs(dx) > 6 && Math.abs(dx) > Math.abs(e.clientY - drag.y)) { drag.moved = true; stage.setPointerCapture(drag.id); stage.classList.add('drag'); hideHint() }
+  if (!drag.moved) return;
+  const now = performance.now(), per = G.r * G.step;
+  drag.v = (e.clientX - drag.lx) / Math.max(1, now - drag.t) * 16 / per; drag.lx = e.clientX; drag.t = now;
+  p = Math.max(-.6, Math.min(list.length - .4, drag.p0 - dx / per)); target = p; vel = 0; draw();
+});
+const end = e => {
+  if (!drag) return;
+  if (drag.moved) { target = Math.max(0, Math.min(list.length - 1, Math.round(p - drag.v * 6))); kick() }
+  else { const el = e.target.closest('.dish'); if (el) { const i = +el.dataset.i; if (i === Math.round(p)) openSheet(); else { target = i; kick() } } }
+  stage.classList.remove('drag'); drag = null;
+};
+stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+let wheelT = 0;
+stage.addEventListener('wheel', e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; const d = e.deltaX; if (Math.abs(d) < 4) return; e.preventDefault(); const now = Date.now(); if (now - wheelT < 220) return; wheelT = now; go(d > 0 ? 1 : -1) }, {passive: false});
+$('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1); $('#openBtn').onclick = () => openSheet();
+document.addEventListener('keydown', e => {
+  if (sheetOpen) { if (e.key === 'Escape') closeSheet(); return }
+  if (e.key === 'ArrowRight') go(1); else if (e.key === 'ArrowLeft') go(-1); else if (e.key === 'Enter' && document.activeElement === document.body) openSheet();
+});
+$('#cats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setCat(b.dataset.c); b.scrollIntoView({inline: 'center', block: 'nearest', behavior: 'smooth'}) } });
+$('#subs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setCat(cat, b.dataset.s) });
+
+// ---- fiche plat : carte de menu imprimée, synchronisée avec la table
+let lastFocus = null, cur = 0, snapT = 0;
+const track = $('#track'), pager = $('#pager');
+function card(d, i){
+  const pr = Object.entries(d.prix).filter(([, v]) => v != null);
+  const head = pr.length > 1 ? (pr.length > 2 ? 'dès ' : '') + euro(pr[0][1]) : euro(pr[0][1]);
+  const rows = pr.length > 1 ? `<ul class="sz">${pr.map(([k, v]) => `<li><span>${esc(k)}</span><i></i><b>${euro(v)}</b></li>`).join('')}</ul>` : '';
+  return `<article class="mc" data-i="${i}" aria-roledescription="plat" aria-label="${esc(d.nom)}">
+    <img alt="" loading="lazy" src="img/${d.id}.webp">
+    <div class="ln"><h3>${esc(d.nom)}</h3><i></i><b>${head}</b></div>
+    <p class="ing">${esc(d.desc || '')}</p>${rows}</article>`;
+}
+function openSheet(){
+  const i = Math.round(target); if (!list[i]) return;
+  const c = C.cats.find(x => x.id === cat);
+  $('#mCat').textContent = c.sous.length > 1 ? `${c.label} · ${sub}` : c.label;
+  track.innerHTML = list.map(card).join('');
+  pager.innerHTML = list.length <= 20 ? list.map(() => '<span></span>').join('') : '';
+  lastFocus = document.activeElement; sheetOpen = true; document.documentElement.classList.add('carte-ouverte');
+  const s = $('#sheet'); s.classList.add('open'); s.setAttribute('aria-hidden', 'false'); $('#scroller').inert = true; $('#infos').inert = true;
+  requestAnimationFrame(() => { goCard(i, 'instant'); mark(i) });
+  setTimeout(() => $('#close').focus({preventScroll: true}), 60);
+  shiftTable();
+}
+function closeSheet(){
+  const s = $('#sheet'); s.classList.remove('open'); s.setAttribute('aria-hidden', 'true'); $('#scroller').inert = false; $('#infos').inert = false; sheetOpen = false; document.documentElement.classList.remove('carte-ouverte');
+  shiftTable(); lastFocus && lastFocus.focus && lastFocus.focus({preventScroll: true});
+}
+function goCard(i, behavior){ const el = track.children[i]; if (el) track.scrollTo({left: el.offsetLeft - (track.clientWidth - el.clientWidth) / 2, behavior: behavior || 'smooth'}) }
+function mark(i){
+  cur = i;
+  [...track.children].forEach((el, k) => el.classList.toggle('on', k === i));
+  [...pager.children].forEach((el, k) => el.classList.toggle('on', k === i));
+  if (Math.round(target) !== i) { target = i; kick() }
+}
+track.addEventListener('scroll', () => {
+  const mid = track.scrollLeft + track.clientWidth / 2; let best = 0, bd = 1e9;
+  [...track.children].forEach((el, k) => { const dd = Math.abs(el.offsetLeft + el.clientWidth / 2 - mid); if (dd < bd) { bd = dd; best = k } });
+  if (best !== cur) { [...track.children].forEach((el, k) => el.classList.toggle('on', k === best)); [...pager.children].forEach((el, k) => el.classList.toggle('on', k === best)); cur = best }
+  clearTimeout(snapT); snapT = setTimeout(() => mark(cur), 90);
+}, {passive: true});
+track.addEventListener('click', e => { const el = e.target.closest('.mc'); if (el && +el.dataset.i !== cur) goCard(+el.dataset.i) });
+// sur grand écran, la table glisse à gauche pour rester visible à côté de la carte
+function shiftTable(){ if (!G.W) return; G.cxT = (sheetOpen && G.W >= 880) ? G.W * .27 : (G.W >= 880 ? G.W * .64 : G.W / 2); kick() }
+$('#close').onclick = closeSheet; $('#veil').onclick = closeSheet; $('#back').onclick = closeSheet;
+document.addEventListener('keydown', e => {
+  if (!sheetOpen) return;
+  if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); goCard(Math.min(list.length - 1, cur + 1)) }
+  else if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); goCard(Math.max(0, cur - 1)) }
+  else if (e.key === 'Tab') { const f = [...$('#card').querySelectorAll('button')]; if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus() } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus() } }
+}, true);
+let sy = null; $('#card').addEventListener('touchstart', e => { sy = e.target.closest('.track') ? null : e.touches[0].clientY }, {passive: true});
+$('#card').addEventListener('touchend', e => { if (sy != null && e.changedTouches[0].clientY - sy > 90) closeSheet(); sy = null });
+
+const ro = new ResizeObserver(() => layout()); ro.observe(stage);
+
+const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+$('#toInfos').onclick = e => { e.preventDefault(); $('#infos').scrollIntoView({behavior: smooth}) };
+$('#toTop').onclick = e => { e.preventDefault(); const sc = $('#scroller'); scrollTo({top: sc.offsetHeight - innerHeight, behavior: smooth}) };
+setCat(cat); p = target = 0; draw();
+}
+</script>
+<script>
+{
+// ---------------------------------------------------------------- séquence d'images pilotée par le défilement
+const N = 135, cv = document.getElementById('seq'), cx = cv.getContext('2d'), app = document.getElementById('app');
+const scroller = document.getElementById('scroller'), intro = document.getElementById('intro'), bar = document.getElementById('load');
+const END = .86;                      // part du défilement consacrée à l'animation, le reste au fondu vers la carte
+let set = null, imgs = [], loaded = 0, want = 0, drawn = -1, raf = 0;
+const pick = () => innerWidth / innerHeight < 1 ? 'm' : 'd';
+function load(kind){
+  set = kind; imgs = new Array(N); loaded = 0; drawn = -1;
+  const order = [0, N - 1]; const seen = new Set(order);
+  for (let st = 32; st >= 1; st = st >> 1) for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i) }
+  let k = 0; const par = 6;
+  const next = () => { if (k >= order.length || set !== kind) return; const i = order[k++]; const im = new Image(); im.decoding = 'async';
+    im.onload = () => { imgs[i] = im; loaded++; bar.style.width = (loaded / N * 100) + '%'; if (loaded === N) bar.style.opacity = 0; req(); next() };
+    im.onerror = next; im.src = `seq/${kind}/${String(i).padStart(3, '0')}.webp` };
+  for (let j = 0; j < par; j++) next();
+}
+function size(){ const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); drawn = -1; req() }
+function near(i, dir){ for (let k = 0; k < N; k++) { const j = i + dir * k; if (j < 0 || j >= N) break; if (imgs[j]) return j } return -1 }
+function cover(im, a){ const W = cv.width, H = cv.height, s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s;
+  cx.globalAlpha = a; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h) }
+function req(){ if (!raf) raf = requestAnimationFrame(render) }
+// position de la Margherita dans la dernière image (fraction de l'image) et son diamètre (fraction de la largeur)
+const LAST = {m: {x: .5, y: .33, d: .31 / (.9 * 9 / 16), rot: 40}, d: {x: .64, y: .42, d: .31 / (.8 * 16 / 9), rot: 40}};
+function align(e){
+  const im = imgs[N - 1]; const L = LAST[set];
+  if (!im || e <= 0) { cv.style.transform = ''; cv.style.maskImage = cv.style.webkitMaskImage = ''; return }
+  const W = innerWidth, H = innerHeight, s = Math.max(W / im.width, H / im.height);
+  const px = (W - im.width * s) / 2 + L.x * im.width * s, py = (H - im.height * s) / 2 + L.y * im.height * s, pd = L.d * im.width * s;
+  const el = document.querySelector('#dishes .dish.on') || document.querySelector('#dishes .dish'); if (!el) return;
+  const r = el.getBoundingClientRect(), tx = r.left + r.width / 2, ty = r.top + r.height / 2, td = r.width / 1.12;
+  const k = td / pd, u = e * e * (3 - 2 * e);
+  cv.style.transformOrigin = `${px}px ${py}px`;
+  cv.style.transform = `translate(${(tx - px) * u}px,${(ty - py) * u}px) scale(${1 + (k - 1) * u}) rotate(${L.rot * u}deg)`;
+  const R1 = Math.hypot(W, H) * Math.pow(1 - u, 6) + pd * .54, R2 = R1 + 30 + 120 * (1 - u);
+  cv.style.webkitMaskImage = cv.style.maskImage = e > 0 ? `radial-gradient(circle at ${px}px ${py}px, #000 ${R1}px, transparent ${R2}px)` : '';
+}
+function render(){
+  raf = 0;
+  const max = scroller.offsetHeight - innerHeight, pr = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
+  const sp = Math.min(1, pr / END), f = sp * (N - 1), fade = Math.min(1, Math.max(0, (pr - END) / (1 - END - .02)));
+  const a = near(Math.floor(f), -1), b = near(Math.ceil(f), 1);
+  const key = (a + 1) * 1000 + (b + 1) + Math.round((f % 1) * 50) / 1000;
+  if (a >= 0 && key !== drawn) { drawn = key; cx.globalAlpha = 1; cover(imgs[a], 1); if (b >= 0 && b !== a) cover(imgs[b], f - Math.floor(f)); cx.globalAlpha = 1 }
+  cv.style.opacity = 1 - Math.max(0, (fade - .55) / .45); intro.style.opacity = Math.max(0, 1 - sp * 4);
+  app.style.opacity = fade;
+  align(fade);
+  const on = fade > .98; app.classList.toggle('off', !on); app.classList.toggle('in', fade > .7); cv.style.pointerEvents = on ? 'none' : 'auto';
+}
+addEventListener('scroll', req, {passive: true});
+addEventListener('resize', () => { if (pick() !== set) load(pick()); size() });
+document.getElementById('skip').onclick = () => scrollTo({top: scroller.offsetHeight - innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+app.style.transition = 'opacity .15s linear';
+load(pick()); size();
+}
+</script>
+</body>
+</html>
