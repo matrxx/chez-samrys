@@ -82,6 +82,8 @@ button{font:inherit;color:inherit}
 .ihead p{margin:0;font-size:18px;font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .intro .tagline{font-size:clamp(18px,4.4vw,20px);line-height:1.45;max-width:24ch;margin:0 0 20px;color:rgba(255,255,255,.88);text-shadow:0 2px 16px rgba(0,0,0,.7)}
 .intro .ihead,.intro .bottom{animation:rise .5s var(--ease) both}.intro .bottom{animation-delay:.1s}
+@media (min-aspect-ratio:1/1){.intro{background:radial-gradient(ellipse 48% 62% at 8% 14%,rgba(12,8,5,.78),transparent),radial-gradient(ellipse 45% 55% at 5% 95%,rgba(12,8,5,.72),transparent)}}
+@media (max-aspect-ratio:1/1){.intro{background:linear-gradient(to top,rgba(12,8,5,.82),transparent 38%),linear-gradient(rgba(12,8,5,.5),transparent 34%)}}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .intro .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .intro .hint2{font-size:14px;display:flex;align-items:center;gap:8px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
@@ -541,19 +543,22 @@ setCat(cat); p = target = 0; draw();
 <script>
 {
 // ---------------------------------------------------------------- séquence d'images pilotée par le défilement
-const N = 135, cv = document.getElementById('seq'), cx = cv.getContext('2d'), app = document.getElementById('app');
+// séries d'images : dossier et nombre d'images (changer de dossier à chaque nouvelle version, le cache dure 7 jours)
+const SEQ = {m: {dir: 'm2', n: 116}, d: {dir: 'd2', n: 103}};
+let N = 0;
+const cv = document.getElementById('seq'), cx = cv.getContext('2d'), app = document.getElementById('app');
 const scroller = document.getElementById('scroller'), intro = document.getElementById('intro'), bar = document.getElementById('load');
 const END = .86;                      // part du défilement consacrée à l'animation, le reste au fondu vers la carte
-let set = null, imgs = [], loaded = 0, want = 0, drawn = -1, raf = 0;
+let set = null, imgs = [], loaded = 0, want = 0, drawn = -1, raf = 0, still = true, stop = 0;
 const pick = () => innerWidth / innerHeight < 1 ? 'm' : 'd';
 function load(kind){
-  set = kind; imgs = new Array(N); loaded = 0; drawn = -1;
+  set = kind; N = SEQ[kind].n; imgs = new Array(N); loaded = 0; drawn = -1;
   const order = [0, N - 1]; const seen = new Set(order);
   for (let st = 32; st >= 1; st = st >> 1) for (let i = 0; i < N; i += st) if (!seen.has(i)) { seen.add(i); order.push(i) }
   let k = 0; const par = 6;
   const next = () => { if (k >= order.length || set !== kind) return; const i = order[k++]; const im = new Image(); im.decoding = 'async';
     im.onload = () => { imgs[i] = im; loaded++; bar.style.width = (loaded / N * 100) + '%'; if (loaded === N) bar.style.opacity = 0; req(); next() };
-    im.onerror = next; im.src = `seq/${kind}/${String(i).padStart(3, '0')}.webp` };
+    im.onerror = next; im.src = `seq/${SEQ[kind].dir}/${String(i).padStart(3, '0')}.webp` };
   for (let j = 0; j < par; j++) next();
 }
 function size(){ const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(innerWidth * d); cv.height = Math.round(innerHeight * d); drawn = -1; req() }
@@ -562,7 +567,7 @@ function cover(im, a){ const W = cv.width, H = cv.height, s = Math.max(W / im.wi
   cx.globalAlpha = a; cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h) }
 function req(){ if (!raf) raf = requestAnimationFrame(render) }
 // position de la Margherita dans la dernière image (fraction de l'image) et son diamètre (fraction de la largeur)
-const LAST = {m: {x: .5, y: .33, d: .31 / (.9 * 9 / 16), rot: 40}, d: {x: .64, y: .42, d: .31 / (.8 * 16 / 9), rot: 40}};
+const LAST = {m: {x: .503, y: .349, d: .575, rot: 0}, d: {x: .64, y: .42, d: .31 / (.8 * 16 / 9), rot: 0}};
 function align(e){
   const im = imgs[N - 1]; const L = LAST[set];
   if (!im || e <= 0) { cv.style.transform = ''; cv.style.maskImage = cv.style.webkitMaskImage = ''; return }
@@ -579,16 +584,17 @@ function align(e){
 function render(){
   raf = 0;
   const max = scroller.offsetHeight - innerHeight, pr = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
-  const sp = Math.min(1, pr / END), f = sp * (N - 1), fade = Math.min(1, Math.max(0, (pr - END) / (1 - END - .02)));
+  const sp = Math.min(1, pr / END), g = sp * (N - 1), f = still ? Math.round(g) : g, fade = Math.min(1, Math.max(0, (pr - END) / (1 - END - .02)));
   const a = near(Math.floor(f), -1), b = near(Math.ceil(f), 1);
   const key = (a + 1) * 1000 + (b + 1) + Math.round((f % 1) * 50) / 1000;
-  if (a >= 0 && key !== drawn) { drawn = key; cx.globalAlpha = 1; cover(imgs[a], 1); if (b >= 0 && b !== a) cover(imgs[b], f - Math.floor(f)); cx.globalAlpha = 1 }
+  if (a >= 0 && key !== drawn) { drawn = key; cx.globalAlpha = 1; cover(imgs[a], 1); if (b >= 0 && b !== a) cover(imgs[b], Math.min(1, Math.max(0, (f % 1 - .5) * 3 + .5))); cx.globalAlpha = 1 }
   cv.style.opacity = 1 - Math.max(0, (fade - .55) / .45); intro.style.opacity = Math.max(0, 1 - sp * 4);
   app.style.opacity = fade;
   align(fade);
   const on = fade > .98; app.classList.toggle('off', !on); app.classList.toggle('in', fade > .7); cv.style.pointerEvents = on ? 'none' : 'auto';
 }
-addEventListener('scroll', req, {passive: true});
+// pendant le défilement : fondu court entre deux images ; à l'arrêt : une seule image, nette
+addEventListener('scroll', () => { still = false; clearTimeout(stop); stop = setTimeout(() => { still = true; req() }, 120); req() }, {passive: true});
 addEventListener('resize', () => { if (pick() !== set) load(pick()); size() });
 document.getElementById('skip').onclick = () => scrollTo({top: scroller.offsetHeight - innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 app.style.transition = 'opacity .15s linear';
