@@ -90,7 +90,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 /* ------------------------------------------------ la table */
 .app{position:absolute;inset:0;overflow:hidden;overflow:clip;background:var(--nuit)}
 .app.off{pointer-events:none}
-.bois{position:absolute;inset:0;background:url(decor/table.webp) 50% 50%/cover}
+.bois{position:absolute;inset:0;background:url(decor/table.webp?v=0bd3bcfc) 50% 50%/cover;background-image:image-set(url(decor/table.webp?v=0bd3bcfc) 1x,url(decor/table-2x.webp?v=0bd3bcfc) 2x)}
 .bois::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(12,8,5,.72),rgba(12,8,5,.1) 22%,transparent 45%),linear-gradient(to top,rgba(12,8,5,.9),transparent 46%),linear-gradient(90deg,rgba(12,8,5,.72),transparent 46%)}
 .stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage.drag{cursor:grabbing}
@@ -107,7 +107,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 @keyframes part{to{transform:translateY(-110%);opacity:0}}
 @keyframes partbas{to{transform:translateY(118%);opacity:0}}
 .ombre{position:absolute;border-radius:50%;background:rgba(6,3,1,.7);filter:blur(34px)}
-.disc{position:absolute;will-change:transform;background:url(decor/plateau.webp) 50% 50%/100% 100%;border-radius:50%}
+.disc{position:absolute;will-change:transform;background:url(decor/plateau.webp?v=0bd3bcfc) 50% 50%/100% 100%;background-image:image-set(url(decor/plateau.webp?v=0bd3bcfc) 1x,url(decor/plateau-2x.webp?v=0bd3bcfc) 2x);border-radius:50%}
 .dish{position:absolute;left:0;top:0;will-change:transform;cursor:pointer}
 .dish img{width:100%;height:100%;display:block;pointer-events:none;-webkit-user-drag:none;transition:filter .4s var(--ease)}
 .dish:not(.on) img{filter:brightness(.72) saturate(.9)}
@@ -116,7 +116,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .brins span{position:absolute;width:var(--w);transform:translate(-50%,-50%)}
 .brins span>i{display:block;will-change:transform}
 .brins img{width:100%;display:block;rotate:var(--rot);animation:pose .7s var(--ease) both;animation-delay:calc(var(--n) * 45ms)}
-.brins .flou img{filter:blur(5px)}
 .brins.out img{animation:envole .36s cubic-bezier(.5,0,.75,0) both;animation-delay:calc(var(--n) * 18ms)}
 @keyframes pose{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(70deg) scale(1.3)}to{opacity:1;transform:none}}
 @keyframes envole{to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(-50deg) scale(1.2)}}
@@ -188,8 +187,8 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
   .cats{grid-column:1/-1;grid-row:2;justify-self:start;margin:12px 0 0 var(--pad)}
 }
 @media (max-width:899px){
-  .bois{background-image:url(decor/table-m.webp)}
-  .disc{background-image:url(decor/plateau-m.webp)}
+  .bois{background-image:url(decor/table-m.webp?v=0bd3bcfc);background-position:50% 0}
+  .disc{background-image:url(decor/plateau-m.webp?v=0bd3bcfc)}
   .cats .bar{background:var(--ink)}
   .info::before{content:"";position:absolute;inset:-72px 0 0;z-index:-1;background:linear-gradient(transparent,rgba(16,11,7,.92) 72px,#100b07);pointer-events:none}
 }
@@ -199,7 +198,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .sheet.open{pointer-events:auto;visibility:visible;transition-delay:0s}
 .veil{position:absolute;inset:0;background:rgba(10,6,3,.6);opacity:0;transition:opacity .4s var(--ease)}
 .sheet.open .veil{opacity:1}
-.papier{position:absolute;left:0;right:0;bottom:0;height:min(92svh,100svh - 48px);display:flex;flex-direction:column;color:var(--encre);background:var(--lin) url(decor/papier.webp) 50% 50%/100% 100%;border-radius:20px 20px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(104%) rotate(.001deg);transition:transform .55s var(--ease);overflow:hidden}
+.papier{position:absolute;left:0;right:0;bottom:0;height:min(92svh,100svh - 48px);display:flex;flex-direction:column;color:var(--encre);background:var(--lin) url(decor/papier.webp?v=0bd3bcfc) 50% 50%/100% 100%;border-radius:20px 20px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.5);transform:translateY(104%) rotate(.001deg);transition:transform .55s var(--ease);overflow:hidden}
 .sheet.open .papier{transform:none}
 .papier :focus-visible{outline-color:var(--encre)}
 .ptete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 8px}
@@ -243,7 +242,6 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .sc{position:relative;overflow:hidden;isolation:isolate}
 .sc .fl{position:absolute;z-index:3;width:var(--w);pointer-events:none}
 .sc .fl img{width:100%;display:block;rotate:var(--rot,0deg)}
-.sc .flou img{filter:blur(6px)}
 .sc img{max-width:none}
 .vu{opacity:0;transform:translateY(12px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--d,0) * 60ms)}
 .ok .vu{opacity:1;transform:none}
@@ -300,7 +298,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 }
 
 /* douceurs : même lin que le plateau */
-.doux{background:var(--lin) url(decor/papier.webp) 50% 50%/cover;color:var(--encre);padding:80px var(--pad)}
+.doux{background:var(--lin) url(decor/papier.webp?v=0bd3bcfc) 50% 50%/cover;color:var(--encre);padding:80px var(--pad)}
 .doux .g2{display:grid;gap:40px;align-items:center;max-width:1240px;margin:0 auto}
 .doux .mk{position:relative;width:min(100%,520px);margin:0 auto}
 .doux .mk img{width:100%;display:block}
@@ -312,10 +310,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 .lst li{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px;padding:8px 0;border-top:1px dotted rgba(34,23,15,.4);font-size:17px;font-weight:500}
 .lst img{width:48px;height:48px;object-fit:contain}
 .lst b{font:400 20px/1 Anton,Impact,sans-serif}
-@media (min-width:900px){.doux{padding:112px var(--pad)}.doux .g2{grid-template-columns:1.05fr 1fr;gap:72px}.doux .mk{width:112%;margin-left:-12%}.lst{grid-template-columns:1fr 1fr;column-gap:40px}}
+@media (min-width:900px){.doux{padding:112px var(--pad);background-image:url(decor/papier-l.webp?v=0bd3bcfc)}.doux .g2{grid-template-columns:1.05fr 1fr;gap:72px}.doux .mk{width:112%;margin-left:-12%}.lst{grid-template-columns:1fr 1fr;column-gap:40px}}
 
 /* venir */
-.venir{background:var(--nuit) url(decor/table.webp) 50% 0/cover;padding:96px var(--pad) 0}
+.venir{background:var(--nuit) url(decor/table-m.webp?v=0bd3bcfc) 50% 0/cover;padding:96px var(--pad) 0}
+@media (min-width:900px){.venir{background-image:image-set(url(decor/bois.webp?v=0bd3bcfc) 1x,url(decor/bois-2x.webp?v=0bd3bcfc) 2x)}}
 .venir::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(12,8,5,.72),rgba(12,8,5,.5) 40%,#0d0805 92%)}
 .venir .cote{position:relative;z-index:2;display:grid;gap:40px;max-width:1240px;margin:0 auto}
 .part{position:relative;width:min(100%,520px);margin:0 auto -24px}
@@ -352,6 +351,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
 @media (max-width:899px){.pied{height:38vw}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
 html.carte-ouverte .info,html.carte-ouverte .hint{opacity:0!important;visibility:hidden;transition:opacity .2s,visibility 0s .2s}
+@media (max-width:899px){.offres .flou{display:none}}
 </style>
 </head>
 <body>
@@ -394,8 +394,8 @@ html.carte-ouverte .info,html.carte-ouverte .hint{opacity:0!important;visibility
 <main id="suite">
 <section class="sc offres" data-vu aria-label="Offres pizzas">
   <div class="geant d" data-p="90" aria-hidden="true"><span><i>Offerte</i></span></div>
-  <div class="fl" data-p="-120" style="--w:clamp(72px,8vw,128px);left:9%;top:30%;--rot:-14deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-cerise.webp"></div><div class="fl" data-p="-200" style="--w:clamp(76px,9vw,140px);right:8%;top:26%;--rot:30deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-basilic.webp"></div><div class="fl" data-p="-90" style="--w:clamp(56px,6vw,92px);right:19%;top:44%;--rot:-24deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-champi.webp"></div><div class="fl" data-p="-60" style="--w:clamp(44px,4.4vw,70px);left:21%;top:48%;--rot:40deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-olive.webp"></div><div class="fl flou" data-p="-320" style="--w:clamp(120px,17vw,260px);left:-5%;top:60%;--rot:-20deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-tomate.webp"></div><div class="fl flou" data-p="-380" style="--w:clamp(110px,15vw,230px);right:-6%;top:70%;--rot:20deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-chorizo.webp"></div>
-  <div class="plat" data-p="-30"><img alt="Deux boîtes à pizza ouvertes, une margherita et une reine" src="decor/boites.webp" srcset="decor/boites-m.webp 850w, decor/boites.webp 1700w" sizes="(min-width:900px) 60vw, 96vw" loading="lazy"></div>
+  <div class="fl" data-p="-120" style="--w:clamp(72px,8vw,128px);left:9%;top:30%;--rot:-14deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-cerise.webp?v=0bd3bcfc"></div><div class="fl" data-p="-200" style="--w:clamp(76px,9vw,140px);right:8%;top:26%;--rot:30deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-basilic.webp?v=0bd3bcfc"></div><div class="fl" data-p="-90" style="--w:clamp(56px,6vw,92px);right:19%;top:44%;--rot:-24deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-champi.webp?v=0bd3bcfc"></div><div class="fl" data-p="-60" style="--w:clamp(44px,4.4vw,70px);left:21%;top:48%;--rot:40deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-olive.webp?v=0bd3bcfc"></div><div class="fl flou" data-p="-60" style="--w:clamp(120px,17vw,260px);left:-7%;top:46%;--rot:-20deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-tomate.webp?v=0bd3bcfc"></div><div class="fl flou" data-p="-110" style="--w:clamp(110px,15vw,230px);right:-7%;top:52%;--rot:20deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-chorizo.webp?v=0bd3bcfc"></div>
+  <div class="plat" data-p="-30"><img alt="Deux boîtes à pizza ouvertes, une margherita et une reine" src="decor/boites.webp?v=0bd3bcfc" srcset="decor/boites-m.webp?v=0bd3bcfc 950w, decor/boites.webp?v=0bd3bcfc 1872w" sizes="(min-width:900px) 60vw, 96vw" loading="lazy"></div>
   <div class="duo">
     <div class="vu" style="--d:2"><span class="main">sur place et à emporter</span><h2 class="d">1 pizza achetée, 1 offerte</h2><p>Sur les pizzas Senior, Méga et Extra</p></div>
     <div class="vu" style="--d:4"><span class="main">en livraison</span><h3 class="d">2 pizzas achetées, 1 offerte</h3><p>Sur les pizzas Senior, Méga et Extra</p></div>
@@ -403,17 +403,17 @@ html.carte-ouverte .info,html.carte-ouverte .hint{opacity:0!important;visibility
 </section>
 
 <section class="sc suppl" data-vu aria-label="Suppléments">
-  <div class="fl" data-p="-160" style="--w:clamp(90px,10vw,150px);right:9%;top:9%;--rot:12deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-bacon.webp"></div><div class="fl" data-p="-70" style="--w:clamp(56px,6vw,92px);right:30%;top:11%;--rot:-20deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-jalapeno.webp"></div><div class="fl flou" data-p="-300" style="--w:clamp(120px,16vw,240px);right:-5%;top:17%;--rot:10deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-oignon.webp"></div><div class="fl" data-p="-110" style="--w:clamp(60px,6.4vw,100px);left:41%;top:7%;--rot:24deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-cheddar.webp"></div>
+  <div class="fl" data-p="-160" style="--w:clamp(90px,10vw,150px);right:9%;top:9%;--rot:12deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-bacon.webp?v=0bd3bcfc"></div><div class="fl" data-p="-70" style="--w:clamp(56px,6vw,92px);right:30%;top:11%;--rot:-20deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-jalapeno.webp?v=0bd3bcfc"></div><div class="fl flou" data-p="-110" style="--w:clamp(120px,16vw,240px);right:-5%;top:15%;--rot:10deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-oignon.webp?v=0bd3bcfc"></div><div class="fl" data-p="-110" style="--w:clamp(60px,6.4vw,100px);left:41%;top:7%;--rot:24deg" aria-hidden="true"><img alt="" loading="lazy" src="decor/i-cheddar.webp?v=0bd3bcfc"></div>
   <div class="tet"><h2 class="d tit vu">Ajoutez ce que vous voulez</h2><p class="vu" style="--d:1">Chaque étage du burger a son supplément, et c'est pareil sur le reste de la carte</p></div>
   <div class="eclate">
-    <div class="bg" id="bg" style="--ar:1000/1892"><img data-p="-40" alt="Burger ouvert étage par étage : pain, pickles, tomates, salade, cheddar, steak, galette de pommes de terre" src="decor/burger.webp" srcset="decor/burger-m.webp 500w, decor/burger.webp 1000w" sizes="(min-width:900px) 460px, 320px" loading="lazy"></div>
+    <div class="bg" id="bg" style="--ar:1000/1892"><img data-p="-40" alt="Burger ouvert étage par étage : pain, pickles, tomates, salade, cheddar, steak, galette de pommes de terre" src="decor/burger.webp?v=0bd3bcfc" srcset="decor/burger-m.webp?v=0bd3bcfc 500w, decor/burger.webp?v=0bd3bcfc 1000w" sizes="(min-width:900px) 460px, 320px" loading="lazy"></div>
     <ul><li class="dr vu" style="top:23%;--sw:9vw;--d:1"><h3 class="d">Légumes<b>+1,00 €</b></h3><p>Pickles, jalapeños, poivrons marinés, oignons frits, oignons crispy, oignon caramélisé, champignons sautés, aubergine</p><svg viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M98 22C70 4 34 8 3 40" vector-effect="non-scaling-stroke"/><path d="M20 40 3 40 8 20" vector-effect="non-scaling-stroke"/></svg></li><li class="g vu" style="top:49%;--sw:9vw;--d:2"><h3 class="d">Fromages<b>+1,50 €</b></h3><p>Raclette, cheddar, reblochon, emmental, mozzarella</p><svg viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22C30 4 66 8 97 40" vector-effect="non-scaling-stroke"/><path d="M80 40 97 40 92 20" vector-effect="non-scaling-stroke"/></svg></li><li class="dr vu" style="top:62%;--sw:9vw;--d:3"><h3 class="d">Viandes<b>+2,50 €</b></h3><p>Steak, escalope, bacon à l'américaine</p><svg viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M98 22C70 4 34 8 3 40" vector-effect="non-scaling-stroke"/><path d="M20 40 3 40 8 20" vector-effect="non-scaling-stroke"/></svg></li><li class="g vu" style="top:76%;--sw:9vw;--d:4"><h3 class="d">Condiments<b>+1,50 €</b></h3><p>Lardons de veau, chorizo, galette de pommes de terre maison</p><svg viewBox="0 0 100 64" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22C30 4 66 8 97 40" vector-effect="non-scaling-stroke"/><path d="M80 40 97 40 92 20" vector-effect="non-scaling-stroke"/></svg></li><li class="fr dr vu" style="top:86%;--d:5"><h3 class="d">Frites cheddar<b>+1,50 €</b></h3><p>En supplément d'un menu</p></li><li class="fr g vu" style="top:93%;--d:6"><h3 class="d">Cheddar bacon<b>+2,50 €</b></h3><p>Sur les frites, en supplément d'un menu</p></li></ul>
   </div>
 </section>
 
 <section class="sc doux" data-vu aria-label="Milkshakes, desserts et cafés">
   <div class="g2">
-    <div class="mk" data-p="-50"><img alt="Milkshakes fraise et vanille" src="decor/milk.webp" srcset="decor/milk-m.webp 700w, decor/milk.webp 1400w" sizes="(min-width:900px) 52vw, 92vw" loading="lazy"></div>
+    <div class="mk" data-p="-50"><img alt="Milkshakes fraise et vanille" src="decor/milk.webp?v=0bd3bcfc" srcset="decor/milk-m.webp?v=0bd3bcfc 700w, decor/milk.webp?v=0bd3bcfc 1400w" sizes="(min-width:900px) 52vw, 92vw" loading="lazy"></div>
     <div>
       <h2 class="d tit vu">Milkshakes</h2>
       <p class="pm vu" style="--d:1"><b>5,50 €</b>fraise ou vanille</p>
@@ -425,7 +425,7 @@ html.carte-ouverte .info,html.carte-ouverte .hint{opacity:0!important;visibility
 
 <section class="sc venir" id="venir" data-vu aria-label="Adresse, horaires et téléphone">
   <div class="cote">
-    <div class="part" data-p="-70"><img alt="Part de margherita, fromage filant" src="decor/part.webp" srcset="decor/part-m.webp 750w, decor/part.webp 1500w" sizes="(min-width:900px) 56vw, 92vw" loading="lazy"></div>
+    <div class="part" data-p="-70"><img alt="Part de margherita, fromage filant" src="decor/part.webp?v=0bd3bcfc" srcset="decor/part-m.webp?v=0bd3bcfc 750w, decor/part.webp?v=0bd3bcfc 1500w" sizes="(min-width:900px) 56vw, 92vw" loading="lazy"></div>
     <div>
       <p class="etat vu" id="etat"><i></i><span></span></p>
       <h2 class="d tit vu" style="--d:1">On prépare la vôtre</h2>
@@ -485,7 +485,7 @@ function poserBrins(){
   const m = G.wide ? 'd' : 'm', cle = cat + m; if (cle === brinsPour) return; brinsPour = cle;
   $$('.brins').forEach(e => { if (e.classList.contains('out')) return; e.classList.add('out'); setTimeout(() => e.remove(), calme ? 0 : 620) });
   const box = document.createElement('div'); box.className = 'brins'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = POS[m].map(([x, y, w, r, , f], n) => `<span class="${f ? 'flou' : ''}" style="left:${x}%;top:${n ? y + '%' : 'var(--ym)'};--w:${w}px;--rot:${r}deg;--n:${n};--dx:${(x - 55) * 3}px;--dy:${(y - 50) * 2.4}px"><i><img alt="" src="decor/i-${BRINS[cat][n]}.webp"></i></span>`).join('');
+  box.innerHTML = POS[m].map(([x, y, w, r, , f], n) => `<span class="${f ? 'flou' : ''}" style="left:${x}%;top:${n ? y + '%' : 'var(--ym)'};--w:${w}px;--rot:${r}deg;--n:${n};--dx:${(x - 55) * 3}px;--dy:${(y - 50) * 2.4}px"><i><img alt="" src="decor/i-${BRINS[cat][n]}.webp?v=0bd3bcfc"></i></span>`).join('');
   stage.insertBefore(box, wrap); brins = [...box.querySelectorAll('i')].map((el, n) => [el, POS[m][n][4]]);
 }
 
