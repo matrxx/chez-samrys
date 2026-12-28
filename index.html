@@ -780,19 +780,25 @@ function place(){
   brand.style.transformOrigin = `${x - o.left}px ${y - o.top}px`;
   fly = {x: q.left + q.width / 2 - x, y: q.top + q.height / 2 - y, k: b.offsetWidth / a.offsetWidth};
 }
-// arrivée sur la carte : l'animation est retirée du défilement, la table devient le haut de la page
-let atteint = false, fini = false;
+// arrivée sur la carte : dès qu'elle commence à apparaître, plus de retour en arrière. À l'arrêt ou si l'on remonte,
+// le fondu se termine seul, puis l'animation est retirée du défilement : la table devient le haut de la page
+let atteint = false, fini = false, acquis = 0, auto = 0, depart = 0;
+const position = () => { const max = scroller.offsetHeight - innerHeight; return !fini && max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1 };
+function noter(){ if (fini) return; const p = position(); if (p > END + .01) atteint = true; if (atteint) acquis = Math.max(acquis, p) }
 function finir(){
-  fini = true; const y = scrollY, avant = scroller.offsetHeight, html = document.documentElement;
+  if (fini) return; fini = true; const y = scrollY, avant = scroller.offsetHeight, html = document.documentElement;
   html.style.overflowAnchor = 'none'; html.style.overscrollBehaviorY = 'none';   // sans rebond ni rechargement en tirant vers le bas
   scroller.style.height = '100svh'; scrollTo({top: Math.max(0, y - (avant - scroller.offsetHeight)), behavior: 'instant'});
   history.scrollRestoration = 'manual';
 }
 function render(){
   raf = 0; if (!set) return;
-  const max = scroller.offsetHeight - innerHeight, pr = !fini && max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 1;
-  if (pr > .985) atteint = true;
-  if (atteint && !fini && (still || pr < .975)) { finir(); return render() }
+  noter(); let pr = position();
+  if (atteint && !fini) {
+    if (!auto && (still || pr < acquis - .002)) { auto = performance.now(); depart = acquis; setTimeout(() => { finir(); render() }, 600) }
+    if (auto) { acquis = Math.max(acquis, depart + (1 - depart) * Math.min(1, (performance.now() - auto) / 400)); if (acquis >= 1) finir(); else req() }
+    pr = fini ? 1 : acquis;
+  }
   const sp = Math.min(1, pr / END), g = sp * (N - 1), f = still ? Math.round(g) : g, fade = Math.min(1, Math.max(0, (pr - END) / (1 - END - .02)));
   const c = Math.round(f); if (c !== last) { way = c > last ? 1 : -1; last = c } warm(c);
   let a = Math.floor(f), b = Math.ceil(f); if (!bmps.get(a) || !bmps.get(b)) a = b = ready(f);
@@ -811,7 +817,7 @@ function render(){
   if (fini) { cv.style.display = 'none'; bar.style.opacity = 0; set = null; gen++; bmps.forEach(b => b && b.close()); bmps.clear(); imgs = [] }
 }
 // pendant le défilement : fondu court entre deux images ; à l'arrêt : une seule image, nette
-addEventListener('scroll', () => { still = false; clearTimeout(stop); stop = setTimeout(() => { still = true; req() }, 120); req() }, {passive: true});
+addEventListener('scroll', () => { noter(); still = false; clearTimeout(stop); stop = setTimeout(() => { still = true; if (atteint) render(); else req() }, 120); req() }, {passive: true});
 addEventListener('resize', () => { if (fini) return; if (pick() !== set) load(pick()); size() });
 document.getElementById('skip').onclick = () => scrollTo({top: scroller.offsetHeight - innerHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 app.style.transition = 'opacity .15s linear';
