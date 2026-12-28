@@ -181,9 +181,9 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;
   .bois::after{background:linear-gradient(rgba(12,8,5,.66),transparent 26%),linear-gradient(to top,rgba(12,8,5,.72),transparent 34%),linear-gradient(90deg,rgba(12,8,5,.78),rgba(12,8,5,.3) 32%,transparent 54%)}
 }
 @media (max-width:1699px){.cmd .n{display:none!important}}
-@media (min-width:900px) and (max-width:1599px){.cats button{padding:0 15px}.cats button img{display:none}}
-@media (min-width:1240px) and (max-width:1439px){.cats button{padding:0 10px;font-size:14px}.top{gap:0 20px}}
-@media (min-width:900px) and (max-width:1239px){
+@media (min-width:900px) and (max-width:1859px){.cats button{padding:0 15px}.cats button img{display:none}}
+@media (min-width:1360px) and (max-width:1559px){.cats button{padding:0 10px;font-size:14px}.top{gap:0 20px}}
+@media (min-width:900px) and (max-width:1359px){
   .cats{grid-column:1/-1;grid-row:2;justify-self:start;margin:12px 0 0 var(--pad)}
 }
 @media (max-width:899px){
@@ -466,7 +466,7 @@ const nomCourt = d => d.nom.replace(/\s*\(.*\)/, ''), part = d => (d.nom.match(/
 let sheetOpen = false, shown = -1, cat = 'pizzas', sub = null, list = [], p = 0, target = 0, vel = 0, anim = 0, G = {};
 const app = $('#app'), stage = $('#stage'), disc = $('#disc'), ombre = $('#ombre'), wrap = $('#dishes'), mot = $('#mot'), info = $('#info'), subsEl = $('#subs');
 const ROT = new Set(C.plats.filter(d => d.cat === 'pizzas' && d.id !== 'calzone').map(d => d.id));   // vues de dessus : elles tournent avec le plateau
-const VIGN = {menus: 'menu-etudiant', pizzas: 'reine', burgers: 'classic', tacos: 'tacos-2-viandes', brasserie: 'penne-bolognaise', texmex: 'nuggets-6-pieces', salades: 'salade-cesar', desserts: 'milkshake'};
+const VIGN = {menus: 'menu-etudiant', pizzas: 'reine', burgers: 'classic', tacos: 'tacos-2-viandes', brasserie: 'penne-bolognaise', texmex: 'nuggets-6-pieces', salades: 'salade-cesar', desserts: 'milkshake', boissons: 'selecto-33cl'};
 const SOUL = '<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5C22 1 60 1 99 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 const CERCLE = '<svg class="rond1" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M58 3C24 0 2 9 2 21c0 13 24 17 50 17 28 0 47-7 46-19C97 7 72 2 38 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
 
@@ -479,7 +479,8 @@ const BRINS = {
   menus: ['frite', 'cerise', 'basilic', 'chocolat', 'cheddar', 'olive', 'tomate'], pizzas: ['basilic', 'cerise', 'champi', 'olive', 'feuille', 'ail', 'tomate'],
   burgers: ['oignon', 'cornichon', 'salade', 'cheddar', 'bacon', 'cornichon', 'cerise'], tacos: ['frite', 'cheddar', 'poivron', 'oignon', 'piment', 'frite', 'salade'],
   brasserie: ['champi', 'basilic', 'ail', 'mozza', 'feuille', 'cerise', 'tomate'], texmex: ['jalapeno', 'piment', 'frite', 'citron', 'cheddar', 'jalapeno', 'poivron'],
-  salades: ['salade', 'citron', 'cerise', 'olive2', 'poivron', 'feuille', 'tomate'], desserts: ['fraise', 'biscuit', 'chocolat', 'cafe', 'fraise', 'cafe', 'biscuit']
+  salades: ['salade', 'citron', 'cerise', 'olive2', 'poivron', 'feuille', 'tomate'], desserts: ['fraise', 'biscuit', 'chocolat', 'cafe', 'fraise', 'cafe', 'biscuit'],
+  boissons: ['citron', 'feuille', 'fraise', 'citron', 'feuille', 'fraise', 'citron']
 };
 let brins = [], brinsPour = '';
 function poserBrins(){
